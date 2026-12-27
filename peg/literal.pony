@@ -10,7 +10,11 @@ class Literal is Parser
   new val create(from: String) =>
     _text = from
 
-  fun parse(source: Source, offset: USize, tree: Bool, hidden: Parser)
+  fun parse(
+    source: Source,
+    offset: USize = 0,
+    tree: Bool = true,
+    hidden: Parser = NoParser)
     : ParseResult
   =>
     let from = skip_hidden(source, offset, hidden)

@@ -17,7 +17,11 @@ class Choice is Parser
   fun div(that: Parser): Choice =>
     concat(this, that)
 
-  fun parse(source: Source, offset: USize, tree: Bool, hidden: Parser)
+  fun parse(
+    source: Source,
+    offset: USize = 0,
+    tree: Bool = true,
+    hidden: Parser = NoParser)
     : ParseResult
   =>
     var fail: (USize, Parser) = (0, this)

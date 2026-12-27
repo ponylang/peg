@@ -150,7 +150,11 @@ primitive NoParser is Parser
   a parser is required but none is active (e.g. default hidden channel, default
   separator in `Many`).
   """
-  fun parse(source: Source, offset: USize, tree: Bool, hidden: Parser)
+  fun parse(
+    source: Source,
+    offset: USize = 0,
+    tree: Bool = true,
+    hidden: Parser = NoParser)
     : ParseResult
   =>
     (0, Lex)

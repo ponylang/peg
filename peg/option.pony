@@ -9,7 +9,11 @@ class Option is Parser
   new create(a: Parser) =>
     _a = a
 
-  fun parse(source: Source, offset: USize, tree: Bool, hidden: Parser)
+  fun parse(
+    source: Source,
+    offset: USize = 0,
+    tree: Bool = true,
+    hidden: Parser = NoParser)
     : ParseResult
   =>
     match _a.parse(source, offset, tree, hidden)
