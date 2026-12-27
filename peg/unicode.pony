@@ -4,7 +4,11 @@ primitive Unicode is Parser
   operator compiles to `R(' ')` instead, which excludes control characters
   below U+0020.
   """
-  fun parse(source: Source, offset: USize, tree: Bool, hidden: Parser)
+  fun parse(
+    source: Source,
+    offset: USize = 0,
+    tree: Bool = true,
+    hidden: Parser = NoParser)
     : ParseResult
   =>
     let from = skip_hidden(source, offset, hidden)
@@ -33,7 +37,11 @@ class UnicodeRange is Parser
     _low = low
     _hi = hi
 
-  fun parse(source: Source, offset: USize, tree: Bool, hidden: Parser)
+  fun parse(
+    source: Source,
+    offset: USize = 0,
+    tree: Bool = true,
+    hidden: Parser = NoParser)
     : ParseResult
   =>
     let from = skip_hidden(source, offset, hidden)

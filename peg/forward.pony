@@ -15,7 +15,11 @@ class Forward is Parser
     """
     _a = value
 
-  fun parse(source: Source, offset: USize, tree: Bool, hidden: Parser)
+  fun parse(
+    source: Source,
+    offset: USize = 0,
+    tree: Bool = true,
+    hidden: Parser = NoParser)
     : ParseResult
   =>
     if _a isnt NoParser then
